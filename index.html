@@ -520,6 +520,10 @@
                         <div class="tip-section-hint" id="paxSelHint"></div>
                     </div>
                     <div class="pax-chips" id="paxChipsContainer"></div>
+                    <div id="manualPaxRow" style="display:flex;gap:6px;margin-top:8px;align-items:center;">
+                        <input type="text" id="manualPaxInput" placeholder="اسم المسافر يدويًا / Passenger name" autocomplete="off" style="flex:1;min-width:0;padding:6px 10px;border:1px solid var(--panel-border2);border-radius:10px;font-size:0.72rem;" onkeydown="if(event.key==='Enter'){event.preventDefault();addManualPax();}">
+                        <button type="button" onclick="addManualPax()" style="padding:6px 12px;border:1px solid var(--panel-border2);border-radius:10px;background:#fff;cursor:pointer;font-weight:700;font-size:0.72rem;">➕</button>
+                    </div>
                 </div>
                 <div class="live-match-section">
                     <div class="tip-section-header" style="margin-bottom:12px;">
@@ -1458,8 +1462,8 @@ function _detectPnrType(text){
 }
 function _extractAllPNRs(text){const found=[];const labeled=[...text.matchAll(/(?:PNR|booking\s*(?:ref(?:erence)?)?|confirmation\s*(?:code|number)?|record\s*locator)[:\s#]*([A-Z][A-Z0-9]{5})\b/gi)];labeled.forEach(m=>{const code=m[1].toUpperCase();if(!_PNR_STOPWORDS.has(code)&&!found.includes(code))found.push(code);});if(found.length<2){const bare=[...text.matchAll(/\b([A-Z][A-Z0-9]{5})\b/g)];bare.forEach(m=>{const code=m[1].toUpperCase();if(!found.includes(code)&&!/^\d+$/.test(code)&&!_PNR_STOPWORDS.has(code))found.push(code);});}return found.filter(code=>/^[A-Z0-9]{5,7}$/.test(code)).slice(0,2);}
 const _nameStopWords=new Set(['YOUR','FLIGHT','PLEASE','MAKE','SURE','CONFIRM','BOOKING','TICKET','TRAVEL','AIRLINE','ITINERARY','RESERVATION','PASSENGER','NAME','DEAR','THANK','REGARDS','CONTACT','SUPPORT','SERVICE','NOTE','INFORMATION','DETAILS','CHECK','BOARDING','PASS','GATE','DEPARTURE','ARRIVAL','DATE','TIME','CLASS','SEAT','STATUS','PRICE','TOTAL','AMOUNT','PAYMENT','INVOICE','ORDER','REFERENCE','NUMBER','FROM','HELLO','TEAM','GROUP','ADULT','CHILD','INFANT','ECONOMY','BUSINESS','FIRST','PREMIUM','VALID','UNTIL','ISSUED','DOMESTIC','INTERNATIONAL','TERMS','CONDITIONS','BAGGAGE','EMAIL','PHONE','IMPORTANT','NOTICE','POLICY','FEES','CANCEL','WITH','HAVE','WILL','THIS','THAT','THEY','THEM','THERE','ALSO','ONLY','INTO','UPON','OVER','AFTER','UNDER','ABOUT','TRANSIT','VISA','ALMOSAFER','MOSAFER','AIRLINES','COUNTRIES','COUNTRY','TRAVELLING','AIRPORT','DESTINATION','PURPOSE','RULES','IMMIGRATION','CUSTOMS','DOCUMENT','IDENTIFICATION','CARRIER','OPERATOR','HOLDER','PERMIT','RIGHTS','BOARD','ALLOWED','COMPLY','ADDITIONAL','COLLECTED','GOVERNMENT','APPLY','ISSUED','TO','THE','AND','FOR','ARE','WAS','HAS','HAD','ITS','NOT','BUT','VIA','AIR','JET','FLY','SKY','OPEN']);
-function _isValidPassengerName(raw){if(!raw)return false;const clean=raw.trim().toUpperCase();if(/\.{2,}$/.test(clean)||/…$/.test(clean))return false;if(clean.length<4||clean.length>52)return false;if(/\d/.test(clean))return false;if(/[^A-Z\s\-]/.test(clean))return false;const tokens=clean.split(/\s+/).filter(Boolean);if(tokens.length===0||tokens.length>5)return false;for(const tok of tokens)if(_nameStopWords.has(tok))return false;if(tokens.length===1&&tokens[0].length>20)return false;const letterCount=clean.replace(/[^A-Z]/g,'').length;if(letterCount<4)return false;if(tokens.length<2)return false;const longTokens=tokens.filter(t_=>t_.length>1);if(longTokens.length<2)return false;const avgTokenLen=tokens.reduce((s,t_)=>s+t_.length,0)/tokens.length;if(avgTokenLen<2.0)return false;return true;}
-function _cleanName(raw){return raw.trim().replace(/^(?:MR\.?|MRS?\.?|MS\.?|DR\.?|MISS\.?)\s+/i,'').replace(/\/+/g,' ').replace(/\s{2,}/g,' ').replace(/[^A-Z\s\-]/gi,'').trim();}
+function _isValidPassengerName(raw){if(!raw)return false;const clean=raw.trim().toUpperCase();if(/\.{2,}$/.test(clean)||/…$/.test(clean))return false;if(clean.length<4||clean.length>52)return false;if(/\d/.test(clean))return false;if(/[^A-Z\s\-'’]/.test(clean))return false;const tokens=clean.split(/\s+/).filter(Boolean);if(tokens.length===0||tokens.length>5)return false;for(const tok of tokens)if(_nameStopWords.has(tok))return false;if(tokens.length===1&&tokens[0].length>20)return false;const letterCount=clean.replace(/[^A-Z]/g,'').length;if(letterCount<4)return false;if(tokens.length<2)return false;const longTokens=tokens.filter(t_=>t_.length>1);if(longTokens.length<2)return false;const avgTokenLen=tokens.reduce((s,t_)=>s+t_.length,0)/tokens.length;if(avgTokenLen<2.0)return false;return true;}
+function _cleanName(raw){return raw.trim().replace(/^(?:MR\.?|MRS?\.?|MS\.?|DR\.?|MISS\.?)\s+/i,'').replace(/\/+/g,' ').replace(/\s{2,}/g,' ').replace(/[^A-Z\s\-'’]/gi,'').trim();}
 
 // ─── ALMOSAFER PDF DEDICATED PARSER ──────────────────────────────────────
 function _isAlmosaferPDF(text){
@@ -1532,12 +1536,22 @@ function parseAlmosaferPDF(text){
         }
     }
     // Pattern: "Mr KHALID ALSULAIMAN (Adult)"
-    [...tUP.matchAll(/\b(?:MR\.?|MRS\.?|MS\.?|DR\.?|MISS\.?)\s+([A-Z]{1,25}(?:\s[A-Z]{1,25}){0,4})\s*\(\s*(ADULT|CHILD|INFANT)\s*\)/g)]
+    [...tUP.matchAll(/\b(?:MR\.?|MRS\.?|MS\.?|DR\.?|MISS\.?|MSTR\.?)\s+([A-Z][A-Z'’\-]{0,24}(?:\s[A-Z][A-Z'’\-]{0,24}){0,5})\s*\(\s*(ADULT|CHILD|INFANT)\s*\)/g)]
         .forEach(m=>_pushPax2(_cleanName(m[1]),m[2]));
     // Fallback: "NAME (Adult)"
     if(paxNames.length===0)
-        [...tUP.matchAll(/\b([A-Z]{2,25}(?:\s[A-Z]{1,25}){1,4})\s*\(\s*(ADULT|CHILD|INFANT)\s*\)/g)]
+        [...tUP.matchAll(/\b([A-Z][A-Z'’\-]{1,24}(?:\s[A-Z][A-Z'’\-]{0,24}){1,5})\s*\(\s*(ADULT|CHILD|INFANT)\s*\)/g)]
             .forEach(m=>_pushPax2(_cleanName(m[1]),m[2]));
+    // Fallback 3 (layout-based): name sits right before the "DXB AMM" route pair
+    // inside the "Traveller details" table, even when "(Adult)" / title are missing.
+    if(paxNames.length===0){
+        const _sec=flat.match(/Traveller\s+details\s+(.*?)(?:Cancel\s+and\s+Date|Travel\s+checklist|$)/i);
+        if(_sec){
+            const _body=_sec[1].replace(/Traveller\s+Route\s+Checked\s+baggage\s+Cabin\s+baggage\s+Extra\s+baggage/i,'');
+            [..._body.matchAll(/(?:\b(?:MR|MRS|MS|MISS|DR|MSTR)\.?\s+)?([A-Za-z][A-Za-z'’\-]*(?:\s+[A-Za-z][A-Za-z'’\-]*){1,5}?)\s*(?:\(\s*(Adult|Child|Infant)\s*\))?\s+[A-Z]{3}\s*(?:→|->|—|–|-)?\s*[A-Z]{3}\b/g)]
+                .forEach(m=>_pushPax2(_cleanName(m[1].toUpperCase()),m[2]));
+        }
+    }
     console.debug('[parseAlmosaferPDF] passengers:', paxNames);
 
     // ── Segment splitting ─────────────────────────────────────────
@@ -1698,8 +1712,8 @@ function parseTicketText(text){
     let paxNames=[],paxTypes=[],adultCount=0;
     const _paxTypeMap={ADT:'adult',ADULT:'adult',CHD:'child',CHILD:'child',INF:'infant',INFANT:'infant'};
     function _pushPax(name,typeStr){const type=_paxTypeMap[typeStr.toUpperCase()]||'adult';if(_isValidPassengerName(name)&&!paxNames.includes(name)){paxNames.push(name);paxTypes.push(type);if(type==='adult')adultCount++;}}
-    [...tUP.matchAll(/\b(?:MR\.?|MRS\.?|MS\.?|DR\.?|MISS\.?)\s+([A-Z]{1,25}(?:\s[A-Z]{1,25}){0,4})\s*\(\s*(ADULT|CHILD|INFANT)\s*\)/g)].forEach(m=>_pushPax(_cleanName(m[1]),m[2]));
-    if(paxNames.length===0)[...tUP.matchAll(/\b([A-Z]{2,25}(?:\s[A-Z]{1,25}){1,4})\s*\(\s*(ADULT|CHILD|INFANT)\s*\)/g)].forEach(m=>_pushPax(_cleanName(m[1]),m[2]));
+    [...tUP.matchAll(/\b(?:MR\.?|MRS\.?|MS\.?|DR\.?|MISS\.?|MSTR\.?)\s+([A-Z][A-Z'’\-]{0,24}(?:\s[A-Z][A-Z'’\-]{0,24}){0,5})\s*\(\s*(ADULT|CHILD|INFANT)\s*\)/g)].forEach(m=>_pushPax(_cleanName(m[1]),m[2]));
+    if(paxNames.length===0)[...tUP.matchAll(/\b([A-Z][A-Z'’\-]{1,24}(?:\s[A-Z][A-Z'’\-]{0,24}){1,5})\s*\(\s*(ADULT|CHILD|INFANT)\s*\)/g)].forEach(m=>_pushPax(_cleanName(m[1]),m[2]));
     if(paxNames.length===0)[...tUP.matchAll(/\b([A-Z]{2,25}(?:[\/\s][A-Z]{1,25}){1,4})\s+(ADT|CHD|INF|ADULT|CHILD|INFANT)\b/g)].forEach(m=>_pushPax(_cleanName(m[1].replace(/\//g,' ')),m[2]));
     if(paxNames.length===0)[...tUP.matchAll(/\b\d*(ADT|CHD|INF|ADULT|CHILD|INFANT)\s+([A-Z]{2,25}(?:\s[A-Z]{1,25}){1,4})(?=\s*[\n\r,;·•]|\s{2,}|$)/g)].forEach(m=>_pushPax(_cleanName(m[2]),m[1]));
     if(paxNames.length===0)[...tUP.matchAll(/\b(?:MR\.?|MRS\.?|MS\.?|DR\.?|MISS\.?)\s+([A-Z]{1,25}(?:\s[A-Z]{1,25}){0,4})\s*[\(\n]/g)].forEach(m=>_pushPax(_cleanName(m[1]),'ADT'));
@@ -1800,8 +1814,26 @@ function renderTicketPanel(data){
         chip.onclick=()=>{chip.classList.toggle('selected');_liveUpdateFromSelections();};
         pc.appendChild(chip);
     });
+    const _hint=document.getElementById('paxSelHint');
+    if(_hint){_hint.textContent=(data.passengers||[]).length?'':t('⚠️ لم يتم التعرف على الاسم – أضفه يدويًا بالأسفل','⚠️ Name not detected – add it manually below');}
     document.getElementById('ticketInfoPanel').classList.add('visible');
     openMatchingClient(data);
+}
+
+// Manual fallback: add a passenger chip by hand when the parser misses a name
+function addManualPax(){
+    const inp=document.getElementById('manualPaxInput');if(!inp)return;
+    let name=inp.value.trim().replace(/^(?:MR\.?|MRS?\.?|MS\.?|DR\.?|MISS\.?)\s+/i,'').replace(/\s{2,}/g,' ');
+    if(!name)return;
+    const pc=document.getElementById('paxChipsContainer');
+    const dup=[...pc.querySelectorAll('.pax-chip')].some(c=>c.textContent.replace('👤','').trim().toUpperCase()===name.toUpperCase());
+    if(dup){inp.value='';return;}
+    const chip=document.createElement('div');chip.className='pax-chip selected';chip.dataset.idx='m'+Date.now();chip.dataset.type='adult';chip.dataset.manual='1';
+    chip.innerHTML='<span>👤</span> ';chip.appendChild(document.createTextNode(name));
+    chip.onclick=()=>{chip.classList.toggle('selected');_liveUpdateFromSelections();};
+    pc.appendChild(chip);inp.value='';
+    const h=document.getElementById('paxSelHint');if(h)h.textContent='';
+    _liveUpdateFromSelections();
 }
 
 function _liveUpdateFromSelections(){
