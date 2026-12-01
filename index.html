@@ -423,7 +423,7 @@
             <div class="lang-opt" id="langEn">🇬🇧 EN</div>
         </div>
         <button onclick="toggleDarkMode()" id="darkModeBtn" title="وضع ليلي" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:2px 10px;font-size:0.72rem;cursor:pointer;color:rgba(255,255,255,0.7);font-family:Cairo,sans-serif;font-weight:700;transition:all 0.2s;">🌙 ليلي</button>
-        <div class="header-version">v55.0</div>
+        <div class="header-version">v56.1</div>
     </div>
 </div>
 
@@ -560,6 +560,20 @@
                                 <button class="lms-toggle-btn" id="btnSingle" onclick="setMatchPnr('single')">🔖 Single</button>
                                 <button class="lms-toggle-btn" id="btnMulti"  onclick="setMatchPnr('multi')">📑 Multi</button>
                             </div>
+                        </div>
+                        <div class="lms-cell" id="lmsCellCurr" style="grid-column:1/-1;">
+                            <div class="lms-cell-label">💱 <span data-ar="العملة / بلد البيع" data-en="Currency / Sales country">العملة / بلد البيع</span> <span class="lms-src" id="lmsCurrSrc">—</span></div>
+                            <div class="lms-cell-value" id="lmsCurrVal">—</div>
+                            <select id="lmsCurrSel" class="lms-cell-override" onchange="setMatchPos(this.value,false,'manual')" style="margin-top:5px;padding:5px 8px;font-size:0.72rem;">
+                                <option value="" data-ar="— غير محدد (اختر يدوياً) —" data-en="— Unknown (choose manually) —">— غير محدد (اختر يدوياً) —</option>
+                                <option value="KSA" data-ar="🇸🇦 السعودية – SAR" data-en="🇸🇦 KSA – SAR">🇸🇦 السعودية – SAR</option>
+                                <option value="KWT" data-ar="🇰🇼 الكويت – KWD" data-en="🇰🇼 Kuwait – KWD">🇰🇼 الكويت – KWD</option>
+                                <option value="UAE" data-ar="🇦🇪 الإمارات – AED" data-en="🇦🇪 UAE – AED">🇦🇪 الإمارات – AED</option>
+                                <option value="BHR" data-ar="🇧🇭 البحرين – BHD" data-en="🇧🇭 Bahrain – BHD">🇧🇭 البحرين – BHD</option>
+                                <option value="OMN" data-ar="🇴🇲 عُمان – OMR" data-en="🇴🇲 Oman – OMR">🇴🇲 عُمان – OMR</option>
+                                <option value="QTR" data-ar="🇶🇦 قطر – QAR" data-en="🇶🇦 Qatar – QAR">🇶🇦 قطر – QAR</option>
+                                <option value="INT" data-ar="🌍 دولي – USD" data-en="🌍 International – USD">🌍 دولي – USD</option>
+                            </select>
                         </div>
                     </div>
                     <div class="lms-status ok" id="matchStatusRow" style="display:none;">
@@ -804,31 +818,6 @@
                             <div id="confirmAr" class="msg-box" style="margin:0;"></div>
                             <button class="btn btn-success" onclick="copyText('confirmAr')">📋 نسخ التأكيد العربي</button>
 
-                                <!-- ── TOOLS BAR ── -->
-                                <div id="toolsBar" style="margin-top:10px;padding:10px;background:rgba(0,0,0,0.025);border-radius:9px;border:1px solid var(--panel-border);">
-                                    <div style="font-size:0.68rem;font-weight:900;color:var(--panel-sub);margin-bottom:8px;display:flex;align-items:center;gap:6px;">
-                                        <span>⚙️</span><span>أدوات إضافية</span>
-                                    </div>
-                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
-                                        <button onclick="exportCSV()" style="padding:7px;border-radius:7px;border:1px solid rgba(5,150,105,0.25);background:rgba(5,150,105,0.06);color:#059669;font-family:Cairo,sans-serif;font-size:0.7rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;">📊 تصدير CSV</button>
-                                        <button onclick="toggleDebugPanel()" style="padding:7px;border-radius:7px;border:1px solid rgba(99,102,241,0.25);background:rgba(99,102,241,0.06);color:#818cf8;font-family:Cairo,sans-serif;font-size:0.7rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;">🔍 تفاصيل التحليل</button>
-                                    </div>
-                                    <!-- WhatsApp Template Editor -->
-                                    <div style="margin-top:8px;">
-                                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
-                                            <span style="font-size:0.65rem;font-weight:800;color:var(--panel-sub);">📝 قالب رسالة واتساب</span>
-                                            <button onclick="resetWaTemplate()" style="font-size:0.6rem;background:none;border:none;color:var(--panel-hint);cursor:pointer;font-family:Cairo,sans-serif;">↺ افتراضي</button>
-                                        </div>
-                                        <textarea id="waTemplateEditor" rows="3" style="width:100%;font-family:Cairo,sans-serif;font-size:0.68rem;padding:6px 8px;border-radius:7px;border:1px solid var(--panel-border2);background:var(--input-bg);color:var(--input-text);resize:vertical;line-height:1.5;" placeholder="متغيرات: {airline} {from} {to} {date} {flight} {dep} {arr} {pax}"></textarea>
-                                        <button onclick="applyWaTemplate()" style="width:100%;margin-top:5px;padding:7px;border-radius:7px;border:1px solid rgba(37,211,102,0.3);background:rgba(37,211,102,0.07);color:#25d366;font-family:Cairo,sans-serif;font-size:0.7rem;font-weight:800;cursor:pointer;">💬 تطبيق القالب ونسخه</button>
-                                    </div>
-                                    <!-- Debug Panel -->
-                                    <div id="debugPanel" style="display:none;margin-top:8px;background:rgba(0,0,0,0.04);border-radius:7px;padding:8px;border:1px solid var(--panel-border);">
-                                        <div style="font-size:0.63rem;font-weight:900;color:var(--panel-sub);margin-bottom:6px;">🔍 تفاصيل التحليل</div>
-                                        <div id="debugContent" style="font-family:IBM Plex Mono,monospace;font-size:0.6rem;color:var(--panel-sub);line-height:1.7;white-space:pre-wrap;max-height:180px;overflow-y:auto;"></div>
-                                    </div>
-                                </div>
-
                         </div>
                     </div>
                     <div class="result-card">
@@ -1008,6 +997,7 @@ function onServiceChange(){
 function updateInboundFields(){
     const isRT=document.getElementById('routeType').value==='RT';
     ['bag','seat','meal'].forEach(k=>{const ib=document.getElementById(k+'InboundBlock');if(ib)ib.style.display=isRT?'block':'none';});
+    document.querySelectorAll('.bagIbWrap').forEach(d=>{d.style.display=isRT?'block':'none';});
 }
 
 /**
@@ -1050,7 +1040,13 @@ function buildPaxRows(){
             <label>${t('اسم المسافر','Passenger Name')}</label>
             <input type="text" id="pax_name_${i}" placeholder="${t('الاسم الكامل','Full name')}" value="${escHtml(prefill)}" oninput="calculateDebounced()">
             <label>${t('الوزن المضاف (كجم)','Added Weight (KG)')}</label>
-            <input type="text" id="pax_zone_${i}" placeholder="${t('مثال: 23','e.g. 23')}" oninput="calculateDebounced()">`;
+            <input type="text" id="pax_zone_${i}" placeholder="${t('مثال: 23','e.g. 23')}" oninput="calculateDebounced()">
+            <label>🧳 ${t('عدد الحقائب','Number of bags')}</label>
+            <select id="pax_bags_${i}" onchange="onBagCountChange(${i})">${_bagOptions(1)}</select>
+            <div class="bagIbWrap" style="display:${document.getElementById('routeType').value==='RT'?'block':'none'};">
+                <label>🛬 ${t('عدد الحقائب – عودة','Number of bags – Inbound')}</label>
+                <select id="pax_bags_ib_${i}" onchange="this.dataset.touched='1';calculateDebounced()">${_bagOptions(1)}</select>
+            </div>`;
         } else if(service==='Seat'){
             const isRTSeat=document.getElementById('routeType').value==='RT';
             if(isRTSeat){
@@ -1079,6 +1075,13 @@ function buildPaxRows(){
         container.appendChild(row);
     }
     calculate();
+}
+function _bagOptions(sel){let o='';for(let n=1;n<=5;n++)o+=`<option value="${n}"${n===sel?' selected':''}>${n}</option>`;return o;}
+// Outbound bag count drives the inbound count until the agent changes the inbound one by hand
+function onBagCountChange(i){
+    const ob=document.getElementById('pax_bags_'+i),ib=document.getElementById('pax_bags_ib_'+i);
+    if(ob&&ib&&!ib.dataset.touched)ib.value=ob.value;
+    calculateDebounced();
 }
 function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
@@ -1129,17 +1132,28 @@ function calculate(){
     else if(isRT){totalAirlineOB=airlineTotalOB;totalAirlineIB=airlineTotalIB;totalAirline=totalAirlineOB+totalAirlineIB;totalMosFee=mosFee;}
     else{totalAirline=airlineTotalOB;totalMosFee=mosFee;}
     const grandTotal=totalAirline+totalMosFee;
+    const bagsOB=[],bagsIB=[];
     const paxNames=[],seatNums=[],seatOBNums=[],seatIBNums=[],zones=[],mealNames=[],mealOBNames=[],mealIBNames=[];
     for(let i=1;i<=pax;i++){
         const nameEl=document.getElementById(`pax_name_${i}`);
         paxNames.push(nameEl?(nameEl.value.trim()||t(`مسافر ${i}`,`Pax ${i}`)):t(`مسافر ${i}`,`Pax ${i}`));
         if(service==='Seat'){if(isRT){seatOBNums.push((document.getElementById(`seat_ob_${i}`)||{}).value?.trim()||'?');seatIBNums.push((document.getElementById(`seat_ib_${i}`)||{}).value?.trim()||'?');}else seatNums.push((document.getElementById(`seat_num_${i}`)||{}).value?.trim()||'?');}
-        if(service==='Baggage') zones.push((document.getElementById(`pax_zone_${i}`)||{}).value?.trim()||'-');
+        if(service==='Baggage'){
+            zones.push((document.getElementById(`pax_zone_${i}`)||{}).value?.trim()||'-');
+            const _bo=parseInt((document.getElementById(`pax_bags_${i}`)||{}).value)||1;
+            const _bi=isRT?(parseInt((document.getElementById(`pax_bags_ib_${i}`)||{}).value)||_bo):_bo;
+            bagsOB.push(_bo);bagsIB.push(_bi);
+        }
         if(service==='Meal'){if(isRT){mealOBNames.push((document.getElementById(`meal_ob_${i}`)||{}).value?.trim()||t('وجبة','Meal'));mealIBNames.push((document.getElementById(`meal_ib_${i}`)||{}).value?.trim()||t('وجبة','Meal'));}else mealNames.push((document.getElementById(`meal_name_${i}`)||{}).value?.trim()||t('وجبة','Meal'));}
     }
     const weightOB=document.getElementById('bagWeight')?document.getElementById('bagWeight').value:'';
     const weightAr=isRT?`ذهاب: ${weightOB} كجم | عودة: ${weightOB} كجم`:`${weightOB} كجم`;
     const weightEn=isRT?`Outbound: ${weightOB} KG | Inbound: ${weightOB} KG`:`${weightOB} KG`;
+
+    // v56.1: bag-count wording (display only – no effect on any calculation)
+    const _wAr=n=>n===1?'حقيبة':n===2?'حقيبتان':'حقائب';
+    const _bagTxtAr=i=>isRT&&bagsOB[i]!==bagsIB[i]?`ذهاب: ${bagsOB[i]} ${_wAr(bagsOB[i])} | عودة: ${bagsIB[i]} ${_wAr(bagsIB[i])}`:`${bagsOB[i]} ${_wAr(bagsOB[i])}`;
+    const _bagTxtEn=i=>{const w=n=>n===1?'bag':'bags';return isRT&&bagsOB[i]!==bagsIB[i]?`Outbound: ${bagsOB[i]} ${w(bagsOB[i])} | Inbound: ${bagsIB[i]} ${w(bagsIB[i])}`:`${bagsOB[i]} ${w(bagsOB[i])}`;};
 
     // Use frozen selected flights if available, else fall back to ticketData
     let routeLineAr='',routeLineEn='';
@@ -1158,10 +1172,10 @@ function calculate(){
     const mosFeeLineEn=(isMulti&&service!=='CheckIn')?`Almosafer fees (Multi PNR): ${totalMosFee.toFixed(2)} ${currency}`:(isMulti&&service==='CheckIn')?`Almosafer fees (Multi PNR): ${mosFee} ${currency} × ${pax} pax = ${totalMosFee.toFixed(2)} ${currency}`:`Almosafer fees: ${totalMosFee.toFixed(2)} ${currency}`;
     let qAr='',qEn='';
     if(service==='Baggage'){
-        const paxLinesAr=paxNames.map((n,i)=>`• ${n} – الوزن المضاف: ${zones[i]} كجم`).join('\n');
-        const paxLinesEn=paxNames.map((n,i)=>`• ${n} – Added weight: ${zones[i]} KG`).join('\n');
-        qAr=`برجاء العلم أن رسوم إضافة حقيبة بوزن ${weightAr} لعدد ${pax} مسافرين هي:${routeLineAr?'\n'+routeLineAr:''}\n\nالمسافرون:\n${paxLinesAr}\n\n${airlineBreakAr}\n${mosFeeLineAr}\nالمبلغ الإجمالي: ${grandTotal.toFixed(2)} ${currencyAr}\nمع العلم أن السعر والإمكانية غير ثابتين، كذلك يرجى العلم أن إضافة الأمتعة تكون متاحة من قبل خط الطيران قبل ${nsVal} ${nsUnitAr} من وقت الإقلاع.`;
-        qEn=`Please note that to add an extra bag with ${weightEn} for ${pax} pax, fees are as follows:${routeLineEn?'\n'+routeLineEn:''}\n\nPassengers:\n${paxLinesEn}\n\n${airlineBreakEn}\n${mosFeeLineEn}\nTotal amount: ${grandTotal.toFixed(2)} ${currency}\nPlease note the price and availability are not guaranteed. The airline allows adding baggage up to ${nsVal} ${nsUnitEn} before departure.`;
+        const paxLinesAr=paxNames.map((n,i)=>`• ${n} – ${_bagTxtAr(i)} – الوزن المضاف: ${zones[i]} كجم`).join('\n');
+        const paxLinesEn=paxNames.map((n,i)=>`• ${n} – ${_bagTxtEn(i)} – Added weight: ${zones[i]} KG`).join('\n');
+        qAr=`برجاء العلم أن رسوم إضافة حقيبة بوزن ${weightAr} لعدد ${pax} مسافرين هي:${routeLineAr?'\n'+routeLineAr:''}\n\nالمسافرون:\n${paxLinesAr}\n\n${airlineBreakAr}\n${mosFeeLineAr}\nالمبلغ الإجمالي: ${grandTotal.toFixed(2)} ${currencyAr}\nمع العلم أن السعر والإمكانية غير ثابتين، كذلك يرجى العلم أن إضافة الأمتعة تكون متاحة من قبل خط الطيران قبل ${nsVal} ${nsUnitAr} من وقت الإقلاع.\nهل ترغب في إرسال رابط الدفع الآن لإتمام العملية؟ (يرجى العلم أن صلاحية الرابط 10 دقائق فقط).`;
+        qEn=`Please note that to add an extra bag with ${weightEn} for ${pax} pax, fees are as follows:${routeLineEn?'\n'+routeLineEn:''}\n\nPassengers:\n${paxLinesEn}\n\n${airlineBreakEn}\n${mosFeeLineEn}\nTotal amount: ${grandTotal.toFixed(2)} ${currency}\nPlease note the price and availability are not guaranteed. The airline allows adding baggage up to ${nsVal} ${nsUnitEn} before departure.\nWould you like me to send the payment link now to complete the process? (Please note the payment link is valid for 10 minutes only).`;
     } else if(service==='Seat'){
         let sAr,sEn;
         if(isRT){sAr=`ذهاب:\n${paxNames.map((n,i)=>`  • ${n} – مقعد ${seatOBNums[i]}`).join('\n')}\n🛬 عودة:\n${paxNames.map((n,i)=>`  • ${n} – مقعد ${seatIBNums[i]}`).join('\n')}`;sEn=`Outbound:\n${paxNames.map((n,i)=>`  • ${n} – Seat ${seatOBNums[i]}`).join('\n')}\n🛬 Inbound:\n${paxNames.map((n,i)=>`  • ${n} – Seat ${seatIBNums[i]}`).join('\n')}`;}
@@ -1181,17 +1195,25 @@ function calculate(){
     document.getElementById('quoteAr').innerText=qAr;
     document.getElementById('quoteEn').innerText=qEn;
     let paxDetail='';
-    if(service==='Baggage') paxDetail=paxNames.map((n,i)=>`  - ${n} | ${zones[i]} KG`).join('\n');
+    if(service==='Baggage') paxDetail=paxNames.map((n,i)=>`  - ${n} | ${(isRT&&bagsOB[i]!==bagsIB[i])?('OB: '+bagsOB[i]+' / IB: '+bagsIB[i]):bagsOB[i]} bag(s) | ${zones[i]} KG`).join('\n');
     if(service==='Seat'){if(isRT)paxDetail=paxNames.map((n,i)=>`  - ${n} | OB: ${seatOBNums[i]} | IB: ${seatIBNums[i]}`).join('\n');else paxDetail=seatNums.map((s,i)=>`  - Seat ${s}: ${paxNames[i]}`).join('\n');}
     if(service==='Meal'){if(isRT)paxDetail=paxNames.map((n,i)=>`  - ${n} | OB: ${mealOBNames[i]} | IB: ${mealIBNames[i]}`).join('\n');else paxDetail=paxNames.map((n,i)=>`  - ${n}: ${mealNames[i]}`).join('\n');}
+    // v56.1: PNR(s) of the flight(s) being worked on
+    let pnrLine='';
+    if(selFlights&&selFlights.length>0){
+        const withPnr=selFlights.filter(f=>f&&f.pnr);
+        const uniq=[...new Set(withPnr.map(f=>f.pnr))];
+        if(uniq.length===1)pnrLine='PNR: '+uniq[0];
+        else if(uniq.length>1)pnrLine=withPnr.map(f=>`PNR ${(f.direction==='inbound'||f.id==='IB')?'IB':'OB'}: ${f.pnr} (${f.from}→${f.to})`).join('\n');
+    }
     const svcLog=service==='Seat'?'select seat':service==='Meal'?'select meal':service==='CheckIn'?'check in':'add bag';
-    document.getElementById('internalLog').innerText=`cx asked to ${svcLog}\nPax: ${pax} | Route: ${route} | PNR: ${isMulti?'Multi':'Single'}${routeLineEn?'\n'+routeLineEn:''}\n`+(paxDetail?`Pax Details:\n${paxDetail}\n`:'')+'\n'+(isMulti?`airline OB total: ${totalAirlineOB.toFixed(2)} ${currency}\nairline IB total: ${totalAirlineIB.toFixed(2)} ${currency}\n`:`airline total: ${totalAirline.toFixed(2)} ${currency}\n`)+`mos fees: ${totalMosFee.toFixed(2)} ${currency}\ngrand total: ${grandTotal.toFixed(2)} ${currency}\n\npl sent`;
+    document.getElementById('internalLog').innerText=`cx asked to ${svcLog}\nPax: ${pax} | Route: ${route} | PNR: ${isMulti?'Multi':'Single'}${routeLineEn?'\n'+routeLineEn:''}${pnrLine?'\n'+pnrLine:''}\n`+(paxDetail?`Pax Details:\n${paxDetail}\n`:'')+'\n'+(isMulti?`airline OB total: ${totalAirlineOB.toFixed(2)} ${currency}\nairline IB total: ${totalAirlineIB.toFixed(2)} ${currency}\n`:`airline total: ${totalAirline.toFixed(2)} ${currency}\n`)+`mos fees: ${totalMosFee.toFixed(2)} ${currency}\ngrand total: ${grandTotal.toFixed(2)} ${currency}\n\npl sent`;
     const svcNamesAr={Baggage:'إضافة حقيبة',Seat:'اختيار مقاعد',Meal:'اختيار وجبة',CheckIn:'إنهاء إجراءات السفر'};
     const svcNamesEn={Baggage:'Extra Baggage',Seat:'Seat Selection',Meal:'Meal Selection',CheckIn:'Check-in'};
     const routeAr=route==='OW'?'اتجاه واحد':'ذهاب وعودة';const routeEn=route==='OW'?'One Way':'Return';
     const pnrSuffix=isMulti?' – Multi PNR':'';
     let cfpAr='',cfpEn='';
-    if(service==='Baggage'){cfpAr=paxNames.map(n=>`• ${n} – الوزن المضاف: ${weightOB} كجم`).join('\n');cfpEn=paxNames.map(n=>`• ${n} – Weight: ${weightOB} KG`).join('\n');}
+    if(service==='Baggage'){cfpAr=paxNames.map((n,i)=>`• ${n} – ${_bagTxtAr(i)} – الوزن المضاف: ${weightOB} كجم`).join('\n');cfpEn=paxNames.map((n,i)=>`• ${n} – ${_bagTxtEn(i)} – Weight: ${weightOB} KG`).join('\n');}
     else if(service==='Seat'){if(isRT){cfpAr=`ذهاب:\n${paxNames.map((n,i)=>`• ${n} – مقعد ${seatOBNums[i]}`).join('\n')}\n🛬 عودة:\n${paxNames.map((n,i)=>`• ${n} – مقعد ${seatIBNums[i]}`).join('\n')}`;cfpEn=`Outbound:\n${paxNames.map((n,i)=>`• ${n} – Seat ${seatOBNums[i]}`).join('\n')}\n🛬 Inbound:\n${paxNames.map((n,i)=>`• ${n} – Seat ${seatIBNums[i]}`).join('\n')}`;}else{cfpAr=seatNums.map((s,i)=>`• ${paxNames[i]} – مقعد ${s}`).join('\n');cfpEn=seatNums.map((s,i)=>`• ${paxNames[i]} – Seat ${s}`).join('\n');}}
     else if(service==='Meal'){if(isRT){cfpAr=`ذهاب:\n${paxNames.map((n,i)=>`• ${n} – ${mealOBNames[i]}`).join('\n')}\n🛬 عودة:\n${paxNames.map((n,i)=>`• ${n} – ${mealIBNames[i]}`).join('\n')}`;cfpEn=`Outbound:\n${paxNames.map((n,i)=>`• ${n} – ${mealOBNames[i]}`).join('\n')}\n🛬 Inbound:\n${paxNames.map((n,i)=>`• ${n} – ${mealIBNames[i]}`).join('\n')}`;}else{cfpAr=paxNames.map((n,i)=>`• ${n} – ${mealNames[i]}`).join('\n');cfpEn=paxNames.map((n,i)=>`• ${n} – ${mealNames[i]}`).join('\n');}}
     else if(service==='CheckIn'){cfpAr=paxNames.map(n=>`• ${n}`).join('\n');cfpEn=paxNames.map(n=>`• ${n}`).join('\n');}
@@ -1473,40 +1495,99 @@ function _isAlmosaferPDF(text){
            /e-Ticket\s*\/\s*Itinerary|التذكرة الإلكترونية/i.test(text);
 }
 
-// Extract ALL labeled PNR / Airline Reference codes from the raw ticket
-// text. Almosafer multi-leg tickets list one PNR per leg, but the
-// "Airline Reference (PNR)" heading itself only appears ONCE — followed by
-// both per-leg route blocks. PDF text extraction also flattens the
-// two-column layout, so the codes don't reliably sit right after the label
-// or even next to each other (e.g. "...14TTMT...RUH to CAI...7LD29H...").
-// We can't rely on position at all, so we use two passes.
-function _extractAlmosaferPNRs(text){
-    const found=[];
-    // Pass 1: explicit "Airline Reference (PNR)" label followed (possibly
-    // on the next line) by a 5-7 char alphanumeric code. Catches the first
-    // PNR, and handles pure-letter PNR codes (no digit) correctly.
-    const labelRe=/Airline\s*Reference\s*\(PNR\)\s*[:\n\r]*\s*([A-Za-z0-9]{5,7})/gi;
+// ── v56: English-only text ───────────────────────────────────────────────
+// Almosafer PDFs contain the English e-ticket followed by an Arabic copy.
+// The Arabic copy has reversed route text (LHR ← KWI) and different headers,
+// which produced phantom reverse flights and extra "PNR" tokens. We parse the
+// English part only (falls back to the full text when no English part exists).
+function _almosaferEnglishPart(text){
+    let cut=-1;
+    const h=text.search(/التذكرة\s+الإلكترونية/);
+    if(h>150)cut=h;
+    if(cut<0){const k=text.search(/[؀-ۿﭐ-﷿ﹰ-﻿]/);if(k>150)cut=k;}
+    if(cut>0){
+        const en=text.slice(0,cut);
+        if(/(?:Departure|Depart|Return)\s+from\b/i.test(en))return en;
+    }
+    return text;
+}
+
+// ── v56: PNR info = list of PNRs + their printed route ("7C4JF7 / KWI to LHR") ──
+// Reads ONLY the header block that follows "Airline Reference (PNR)" and stops at
+// "E-Ticket:" / "Cancel & Change" / the first flight section. No document-wide
+// token scan any more (it used to turn things like flight numbers into a 2nd PNR).
+function _extractAlmosaferPnrInfo(text){
+    const flatT=text.replace(/\s+/g,' ');
+    const out={list:[],pairs:[]};
+    const lm=flatT.match(/Airline\s*Reference\s*\(PNR\)/i);
+    if(!lm)return out;
+    let region=flatT.slice(lm.index+lm[0].length);
+    const stop=region.search(/E-Ticket\s*:|Cancel\s*&\s*Change|(?:Departure|Depart|Return)\s+from\b|Traveller\s+details/i);
+    if(stop>0)region=region.slice(0,stop);
     let m;
-    while((m=labelRe.exec(text))!==null){
-        if(/[a-z]/.test(m[1]))continue; // skip mixed-case false matches like "Riyadh"
-        const code=m[1].toUpperCase();
-        if(!_PNR_STOPWORDS.has(code)&&!found.includes(code))found.push(code);
+    const pairRe=/\b([A-Z0-9]{5,7})\s+([A-Z]{3})\s*(?:to|→|->)\s*([A-Z]{3})\b/g;
+    while((m=pairRe.exec(region))!==null){
+        const code=m[1];
+        if(_PNR_STOPWORDS.has(code)||/^\d+$/.test(code))continue;
+        out.pairs.push({pnr:code,from:m[2],to:m[3]});
+        if(!out.list.includes(code))out.list.push(code);
     }
-    // Pass 2: scan the WHOLE document for 5-7 char tokens that mix letters
-    // AND digits. Airport/city codes are letters-only (RUH, CAI), ticket
-    // numbers/dates are digits-only, so this pattern is specific enough to
-    // reliably catch the second (or first) PNR regardless of where the text
-    // extraction placed it.
-    const tokenRe=/\b(?=[A-Z0-9]{5,7}\b)(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*\d)[A-Z0-9]{5,7}\b/g;
-    while((m=tokenRe.exec(text))!==null){
-        const code=m[0].toUpperCase();
-        if(!_PNR_STOPWORDS.has(code)&&!found.includes(code))found.push(code);
+    // PNRs printed without a route next to them
+    const tokRe=/\b([A-Z0-9]{5,7})\b/g;
+    while((m=tokRe.exec(region))!==null){
+        const code=m[1];
+        if(_PNR_STOPWORDS.has(code)||/^\d+$/.test(code)||out.list.includes(code))continue;
+        out.list.push(code);
     }
-    return found.slice(0,2);
+    out.list=out.list.slice(0,2);
+    return out;
+}
+function _extractAlmosaferPNRs(text){return _extractAlmosaferPnrInfo(text).list;}
+
+// Pick the PNR that covers a given flight leg (by printed route, not by order)
+function _pnrForLeg(info,from,to,isReturn){
+    const list=info.list||[],pairs=info.pairs||[];
+    if(list.length<=1)return list[0]||null;
+    const hit=pairs.find(p=>p.from===from&&p.to===to)
+        ||pairs.find(p=>p.from===to&&p.to===from)
+        ||pairs.find(p=>p.from===from||p.to===to)
+        ||pairs.find(p=>p.from===to||p.to===from);
+    if(hit)return hit.pnr;
+    return list[isReturn?1:0]||list[0];
+}
+
+// ── v56: currency / sales country from the support phone printed on the ticket ──
+// Almosafer prints a different "Call us on" number per sales country (POS).
+function _countryFromPhone(digits){
+    if(!digits)return null;
+    const d=digits.replace(/^00/,'');
+    const tbl=[['112199500','INT'],['920000997','KSA'],['22021880','KWT'],['8000184086','UAE'],['80006383','BHR']];
+    for(const [suffix,c] of tbl){if(d.endsWith(suffix))return c;}
+    return null;
+}
+function _detectPosFromTicket(text){
+    const m=text.match(/Call\s+us\s+on[ \t]*([+()\d][\d \t()+\-]{4,22})/i);
+    if(!m)return{phone:null,country:null};
+    const digits=m[1].replace(/\D/g,'');
+    return{phone:m[1].trim(),country:_countryFromPhone(digits)};
+}
+function _posKeyFor(country,flightType){
+    const dom=flightType==='Local';
+    switch(country){
+        case 'KSA':return dom?'KSA_DOM':'KSA_INT';
+        case 'BHR':return dom?'BHR_DOM':'BHR_INT';
+        case 'OMN':return dom?'OMN_DOM':'OMN_INT';
+        case 'KWT':return 'KWT';
+        case 'UAE':return 'UAE';
+        case 'QTR':return 'QTR';
+        case 'INT':return 'INT';
+    }
+    return null;
 }
 
 function parseAlmosaferPDF(text){
     console.debug('[parseAlmosaferPDF] detected Almosafer format');
+    text = _almosaferEnglishPart(text);   // v56: ignore the Arabic copy
     const t2 = text.replace(/\r/g,'');
     const tUP = t2.toUpperCase();
     const flat = t2.replace(/\n+/g,' ').replace(/\s+/g,' ');
@@ -1515,7 +1596,8 @@ function parseAlmosaferPDF(text){
     // Almosafer tickets can carry ONE PNR per direction (Multi PNR) when
     // each leg is booked separately with a different airline. Collect ALL
     // labeled PNRs first so we can correctly flag hasMultiPNR.
-    const allPnrs = _extractAlmosaferPNRs(text);
+    const pnrInfo = _extractAlmosaferPnrInfo(text);
+    const allPnrs = pnrInfo.list;
     let pnr = allPnrs[0] || null;
     let pnr2 = allPnrs[1] || null;
     let bookingId = null;
@@ -1593,7 +1675,7 @@ function parseAlmosaferPDF(text){
         let fromCode=null, toCode=null;
 
         // Try: "ORY to AGP" or "ORY → AGP" style explicit route
-        const routeM = segFlat.match(/\b([A-Z]{3})\s*(?:to|→|->)\s*([A-Z]{3})\b/i);
+        const routeM = segFlat.match(/\b([A-Z]{3})\s*(?:to|→|->)\s*([A-Z]{3})\b/);
         if(routeM && _isKnownAirport(routeM[1].toUpperCase()) && _isKnownAirport(routeM[2].toUpperCase())){
             fromCode = routeM[1].toUpperCase();
             toCode   = routeM[2].toUpperCase();
@@ -1630,7 +1712,7 @@ function parseAlmosaferPDF(text){
         const cabin = cabinM ? cabinM[1] : null;
 
         // ── Per-leg PNR (Multi PNR tickets list a different PNR per leg) ──
-        const legPnr = hasMultiPNR ? (isReturn ? (pnr2||pnr) : (pnr||pnr2)) : (pnr||pnr2);
+        const legPnr = _pnrForLeg(pnrInfo, fromCode, toCode, isReturn) || pnr;
 
         console.debug(`[parseAlmosaferPDF] seg[${si}] → ${fromCode}→${toCode} | fn:${airline.code}-${airline.num} | date:${dateEn} | times:`, segTimes, '| pnr:', legPnr);
 
@@ -1683,7 +1765,7 @@ function parseAlmosaferPDF(text){
     console.debug('[parseAlmosaferPDF] final flights:', dedupedFlights.length, '(after dedup) | RT:', isRT, '| MultiPNR:', hasMultiPNR);
 
     return{
-        pnr, pnr2: pnr2||bookingId||null, hasMultiPNR,
+        pnr, pnr2: pnr2||null, bookingId: bookingId||null, pnrPairs: pnrInfo.pairs, hasMultiPNR,
         ticketNumbers: ticketNums,
         passengers: paxNames, passengerTypes: paxTypes,
         adultCount: paxTypes.filter(t=>t==='adult').length || paxNames.length,
@@ -1696,6 +1778,14 @@ function parseAlmosaferPDF(text){
 
 // ─── MAIN TICKET TEXT PARSER ──────────────────────────────────────────────
 function parseTicketText(text){
+    const r=_parseTicketTextCore(text);
+    try{
+        const pos=_detectPosFromTicket(text);
+        r.phone=pos.phone;r.posCountry=pos.country;
+    }catch(e){console.warn('[pos detect]',e);}
+    return r;
+}
+function _parseTicketTextCore(text){
     const t2=text.replace(/[ \t]+/g,' ').replace(/\r/g,'');
     const tUP=t2.toUpperCase();const t2flat=t2.replace(/\n+/g,' ').replace(/\s+/g,' ');
 
@@ -1851,9 +1941,8 @@ function _liveUpdateFromSelections(){
         // (When the user toggles which legs are selected, the PNR pairing
         // can change — e.g. selecting only the outbound leg of a Multi PNR
         // booking should reflect a single PNR for that leg.)
-        const selPnrs=[...new Set(selFls.map(f=>f.pnr).filter(Boolean))];
-        const detectedPnrType=selPnrs.length>=2?'multi':(ticketData.hasMultiPNR&&selPnrs.length<=1?_matchPnr:'single');
-        if(selPnrs.length>=2&&_matchPnr!=='multi'){setMatchPnr('multi',true);}
+        // v56: Multi/Single follows the currently selected legs (both directions in either way)
+        if(ticketData.hasMultiPNR){const expPnr=_expectedPnrType();if(expPnr!==_matchPnr)setMatchPnr(expPnr,true);_flashCell('lmsCellPnr');}
         _flashCell('lmsCellRoute');_setLmsRouteVal(isRT);
     }
     updateMatchSummary();runMatchValidation();_flashCell('lmsCellPax');
@@ -1888,7 +1977,31 @@ function clearTicket(){
 }
 
 // ─── MATCHING CLIENT ──────────────────────────────────────────
-let _matchPax=1,_matchFlightType=null,_matchPnr=null;
+let _matchPax=1,_matchFlightType=null,_matchPnr=null,_matchPos=null,_matchPosSrc='';
+// Expected PNR type from the selected flights' own PNRs
+function _expectedPnrType(){
+    if(!ticketData||!ticketData.hasMultiPNR)return 'single';
+    const chips=[...document.querySelectorAll('#flightChipsContainer .flight-chip.selected')];
+    const set=new Set(chips.map(c=>(ticketData.flights[parseInt(c.dataset.idx)]||{}).pnr).filter(Boolean));
+    if(set.size===0)return 'multi';
+    return set.size>=2?'multi':'single';
+}
+function _renderCurrencyCell(){
+    const val=document.getElementById('lmsCurrVal');const src=document.getElementById('lmsCurrSrc');const sel=document.getElementById('lmsCurrSel');
+    if(sel)sel.value=_matchPos||'';
+    if(!val)return;
+    if(!_matchPos){val.textContent=t('غير محدد','Unknown');if(src)src.textContent='—';return;}
+    const key=_posKeyFor(_matchPos,_matchFlightType||'International');
+    const cur=key&&feesTable[key]?feesTable[key].curr:'';
+    val.textContent=cur?`${cur} — ${currencyArMap[cur]||cur}`:'—';
+    if(src)src.textContent=_matchPosSrc||'';
+}
+function setMatchPos(country,silent,srcLabel){
+    _matchPos=country||null;
+    _matchPosSrc=_matchPos?(srcLabel==='manual'?t('يدوي','manual'):(srcLabel||'')):'';
+    _renderCurrencyCell();
+    if(!silent){runMatchValidation();_flashCell('lmsCellCurr');}
+}
 function openMatchingClient(data){
     if(!data)return;
     const paxTypes=data.passengerTypes||[];const totalPax=(data.passengers||[]).length;const billablePax=paxTypes.filter(t_=>t_!=='infant').length||totalPax||1;
@@ -1900,15 +2013,17 @@ function openMatchingClient(data){
     _setLmsCell('lmsCellRoute','lmsRouteSrc','lmsRouteVal',isRT?'RT':'OW',isRT?t('ذهاب وعودة RT','Return Trip RT'):t('اتجاه واحد OW','One Way OW'));
     _setLmsCell('lmsCellType','lmsTypeSrc','lmsTypeVal',detectedType==='Local'?t('محلي','Local'):t('دولي','International'),detectedType==='Local'?`🏠 ${t('محلي','Local')}`:`🌍 ${t('دولي','International')}`);
     _setLmsCell('lmsCellPnr','lmsPnrSrc','lmsPnrVal',data.hasMultiPNR?`Multi (${data.pnr||''}+${data.pnr2||''})`:`Single (${data.pnr||''})`,data.hasMultiPNR?'📑 Multi PNR':'🔖 Single PNR');
-    setFlightType(detectedType,true);setMatchPnr(_matchPnr,true);updateMatchPaxDisplay();updateMatchSummary();runMatchValidation();
+    setFlightType(detectedType,true);setMatchPnr(_matchPnr,true);
+    setMatchPos(data.posCountry||null,true,data.phone?('☎ '+data.phone):'');
+    updateMatchPaxDisplay();updateMatchSummary();runMatchValidation();
 }
 function _setLmsCell(cellId,srcId,valId,srcText,valHTML){const src=document.getElementById(srcId);const val=document.getElementById(valId);if(src)src.textContent=srcText;if(val)val.innerHTML=valHTML;_flashCell(cellId);}
 function matchPaxChange(delta){_matchPax=Math.max(1,Math.min(10,_matchPax+delta));updateMatchPaxDisplay();updateMatchSummary();runMatchValidation();_flashCell('lmsCellPax');}
 function updateMatchPaxDisplay(){const numEl=document.getElementById('matchPaxNum');if(numEl)numEl.textContent=_matchPax;const valEl=document.getElementById('lmsPaxVal');if(valEl)valEl.textContent=`${_matchPax} ${t('مسافر','pax')}`;const infoEl=document.getElementById('matchPaxInfo');if(ticketData&&infoEl){const infants=(ticketData.passengerTypes||[]).filter(t_=>t_==='infant').length;if(infants>0)infoEl.innerHTML=`<span style="color:#b45309;">👶 ${infants} inf</span>`;else infoEl.textContent='';}}
-function setFlightType(type,silent){_matchFlightType=type;const btnDom=document.getElementById('btnDom');const btnInt=document.getElementById('btnInt');if(btnDom)btnDom.className='lms-toggle-btn'+(type==='Local'?' active-dom':'');if(btnInt)btnInt.className='lms-toggle-btn'+(type==='International'?' active-int':'');const typeVal=document.getElementById('lmsTypeVal');if(typeVal)typeVal.innerHTML=type==='Local'?`🏠 ${t('محلي','Local')}`:`🌍 ${t('دولي','International')}`;if(!silent){updateMatchSummary();runMatchValidation();_flashCell('lmsCellType');}}
+function setFlightType(type,silent){_matchFlightType=type;const btnDom=document.getElementById('btnDom');const btnInt=document.getElementById('btnInt');if(btnDom)btnDom.className='lms-toggle-btn'+(type==='Local'?' active-dom':'');if(btnInt)btnInt.className='lms-toggle-btn'+(type==='International'?' active-int':'');const typeVal=document.getElementById('lmsTypeVal');if(typeVal)typeVal.innerHTML=type==='Local'?`🏠 ${t('محلي','Local')}`:`🌍 ${t('دولي','International')}`;_renderCurrencyCell();if(!silent){updateMatchSummary();runMatchValidation();_flashCell('lmsCellType');}}
 function setMatchPnr(type,silent){_matchPnr=type;const btnS=document.getElementById('btnSingle');const btnM=document.getElementById('btnMulti');if(btnS)btnS.className='lms-toggle-btn'+(type==='single'?' active-single':'');if(btnM)btnM.className='lms-toggle-btn'+(type==='multi'?' active-multi':'');const pnrVal=document.getElementById('lmsPnrVal');if(pnrVal)pnrVal.innerHTML=type==='multi'?'📑 Multi PNR':'🔖 Single PNR';if(!silent){updateMatchSummary();runMatchValidation();_flashCell('lmsCellPnr');}}
 function updateMatchSummary(){const routeType=ticketData?ticketData.routeType:'OW';const sr=document.getElementById('sumRoute');if(sr)sr.textContent=routeType==='RT'?t('ذهاب وعودة','Return RT'):t('اتجاه واحد','One Way OW');const sp=document.getElementById('sumPax');if(sp)sp.textContent=`${_matchPax} ${t('مسافر','pax')}`;const sf=document.getElementById('sumFlightType');if(sf)sf.textContent=_matchFlightType==='Local'?t('محلي','Local'):t('دولي','International');const spnr=document.getElementById('sumPnr');if(spnr)spnr.textContent=_matchPnr==='multi'?'Multi PNR':'Single PNR';}
-function runMatchValidation(){const statusRow=document.getElementById('matchStatusRow');const statusText=document.getElementById('matchStatusText');if(!ticketData||!statusRow)return;const paxTypes=ticketData.passengerTypes||[];const totalPax=(ticketData.passengers||[]).length;const billable=paxTypes.filter(t_=>t_!=='infant').length||totalPax;const warnings=[];if(_matchPax!==billable)warnings.push(`⚠️ ${t('عدد المسافرين','Pax count')} (${_matchPax}) ≠ ${t('التذكرة','ticket')} (${billable})`);if(_matchPnr!==(ticketData.hasMultiPNR?'multi':'single'))warnings.push(`⚠️ ${t('نوع PNR يختلف','PNR type differs')}`);statusRow.style.display='flex';if(warnings.length>0){statusRow.className='lms-status warn';statusText.innerHTML=warnings.join(' &nbsp;·&nbsp; ');}else{statusRow.className='lms-status ok';statusText.innerHTML=`✅ ${t('جميع البيانات متطابقة','All data matches')}`;}}
+function runMatchValidation(){const statusRow=document.getElementById('matchStatusRow');const statusText=document.getElementById('matchStatusText');if(!ticketData||!statusRow)return;const paxTypes=ticketData.passengerTypes||[];const totalPax=(ticketData.passengers||[]).length;const billable=paxTypes.filter(t_=>t_!=='infant').length||totalPax;const warnings=[];if(_matchPax!==billable)warnings.push(`⚠️ ${t('عدد المسافرين','Pax count')} (${_matchPax}) ≠ ${t('التذكرة','ticket')} (${billable})`);if(_matchPnr!==_expectedPnrType())warnings.push(`⚠️ ${t('نوع PNR يختلف','PNR type differs')}`);if(!_matchPos)warnings.push(`⚠️ ${t('تعذر تحديد العملة – اخترها يدوياً','Currency not detected – choose manually')}`);statusRow.style.display='flex';if(warnings.length>0){statusRow.className='lms-status warn';statusText.innerHTML=warnings.join(' &nbsp;·&nbsp; ');}else{statusRow.className='lms-status ok';statusText.innerHTML=`✅ ${t('جميع البيانات متطابقة','All data matches')}`;}}
 
 // ══════════════════════════════════════════════════════════════
 // APPLY MATCHED DATA — ONE SHOT
@@ -1936,7 +2051,9 @@ function applyMatchedData(){
 
     // POS
     const pos=document.getElementById('posCountry');const cur=pos.value;const isDom=_matchFlightType==='Local';
-    if(isDom){if(cur==='KSA_INT')pos.value='KSA_DOM';else if(cur==='BHR_INT')pos.value='BHR_DOM';else if(cur==='OMN_INT')pos.value='OMN_DOM';else if(!cur.includes('DOM'))pos.value='KSA_DOM';}
+    const _autoPosKey=_matchPos?_posKeyFor(_matchPos,_matchFlightType):null;   // v56: country/currency detected from the ticket
+    if(_autoPosKey){pos.value=_autoPosKey;}
+    else if(isDom){if(cur==='KSA_INT')pos.value='KSA_DOM';else if(cur==='BHR_INT')pos.value='BHR_DOM';else if(cur==='OMN_INT')pos.value='OMN_DOM';else if(!cur.includes('DOM'))pos.value='KSA_DOM';}
     else{if(cur==='KSA_DOM')pos.value='KSA_INT';else if(cur==='BHR_DOM')pos.value='BHR_INT';else if(cur==='OMN_DOM')pos.value='OMN_INT';}
 
     document.getElementById('paxCount').value=_matchPax;
@@ -2076,7 +2193,8 @@ function _saveToHistory(data){
             pnr:data.pnr||'',
             pnr2:data.pnr2||'',
             passengers:data.passengers||[],
-            flights:data.flights.map(f=>({from:f.from,to:f.to,fromAr:f.fromAr,toAr:f.toAr,flightNumber:f.flightNumber,date:f.date,airlineEn:f.airlineEn,departureTime:f.departureTime,arrivalTime:f.arrivalTime})),
+            flights:data.flights.map(f=>({id:f.id,direction:f.direction,pnr:f.pnr,airlineCode:f.airlineCode,from:f.from,to:f.to,fromAr:f.fromAr,toAr:f.toAr,fromEn:f.fromEn,toEn:f.toEn,flightNumber:f.flightNumber,date:f.date,dateAr:f.dateAr,airlineEn:f.airlineEn,airlineAr:f.airlineAr,departureTime:f.departureTime,arrivalTime:f.arrivalTime})),
+            hasMultiPNR:!!data.hasMultiPNR,bookingId:data.bookingId||'',posCountry:data.posCountry||null,phone:data.phone||null,
             routeType:data.routeType||'OW',
             paxCount:data.paxCount||1,
             _source:data._source||'generic'
@@ -2123,10 +2241,10 @@ function loadFromHistory(idx){
         const h=hist[idx];if(!h)return;
         // Reconstruct minimal ticketData from history entry
         const data={
-            pnr:h.pnr,pnr2:h.pnr2,hasMultiPNR:false,
+            pnr:h.pnr,pnr2:h.pnr2,hasMultiPNR:!!h.hasMultiPNR,bookingId:h.bookingId||'',posCountry:h.posCountry||null,phone:h.phone||null,
             passengers:h.passengers,passengerTypes:h.passengers.map(()=>'adult'),
             adultCount:h.paxCount||1,flights:h.flights.map(f=>({
-                id:'OB',direction:'outbound',...f,
+                id:f.id||'OB',direction:f.direction||'outbound',...f,
                 fromEn:f.fromEn||f.from,toEn:f.toEn||f.to,
                 fromAr:f.fromAr||f.from,toAr:f.toAr||f.to,
             })),
@@ -2249,7 +2367,7 @@ function exportCSV(){
     (ticketData.flights||[]).forEach(fl=>{
         rows.push([
             ticketData.pnr||'',
-            ticketData.pnr2||'',
+            ticketData.bookingId||'',
             ticketData.routeType||'',
             fl.flightNumber||'',
             fl.from||'',
@@ -2337,7 +2455,10 @@ function _renderDebug(){
     const d=ticketData;
     const lines=[
         `Parser:      ${d._source||'generic'}`,
-        `PNR:         ${d.pnr||'—'} ${d.pnr2?'/ '+d.pnr2:''}`,
+        `PNR:         ${d.pnr||'—'} ${d.pnr2?'/ '+d.pnr2:''}  (${d.hasMultiPNR?'MULTI':'SINGLE'})`,
+        `Booking ID:  ${d.bookingId||'—'}`,
+        `PNR pairs:   ${(d.pnrPairs||[]).map(p=>p.pnr+' ['+p.from+'→'+p.to+']').join(', ')||'—'}`,
+        `Support tel: ${d.phone||'—'} → ${d.posCountry||'unknown'}`,
         `Route:       ${d.routeType||'OW'} · ${d.paxCount||1} pax`,
         `Tickets:     ${(d.ticketNumbers||[]).join(', ')||'—'}`,
         '──────────────────────────',
