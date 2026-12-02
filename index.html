@@ -383,7 +383,46 @@
             .app-shell,[dir="ltr"] .app-shell,[dir="rtl"] .app-shell{margin-left:0;margin-right:0;}
             .input-panel{width:100%;}
         }
-    </style>
+    
+/* ══ v2 REDESIGN (additive overrides) ══ */
+.tsc-topbar:not(.has-file){flex-direction:column;text-align:center;padding:30px 20px;margin:14px;border:2.5px dashed var(--accent);border-radius:18px;background:var(--tag-bg);gap:8px}
+.tsc-topbar:not(.has-file) .tsc-icon{width:56px;height:56px;font-size:1.7rem;border-radius:16px}
+.tsc-topbar:not(.has-file) .tsc-title{font-size:1.05rem;justify-content:center}
+.tsc-topbar:not(.has-file) .tsc-sub{font-size:.8rem}
+.tsc-sub,.tip-section-hint,.dcard-subtitle{font-size:.75rem}
+label{font-size:.8rem}
+.fcd-fn,.sn-blue,.dir-ob{color:#1e3a8a}.fcd-dt,.dir-ib,.sn-amber{color:#92400e}.sn-green{color:#047857}
+.dark-mode .fcd-fn,.dark-mode .sn-blue,.dark-mode .dir-ob{color:#93c5fd}.dark-mode .fcd-dt,.dark-mode .dir-ib,.dark-mode .sn-amber{color:#fbbf24}.dark-mode .sn-green{color:#6ee7b7}
+.live-match-section .tip-section-label,#mealInboundBlock div{color:#92400e!important}
+.dark-mode .live-match-section .tip-section-label,.dark-mode #mealInboundBlock div{color:#fbbf24!important}
+.svc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 12px}
+.svc-tile{border:1.5px solid var(--panel-border2);border-radius:13px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Cairo',sans-serif;font-size:.8rem;font-weight:700;color:var(--panel-sub);background:var(--panel-bg);cursor:pointer;transition:all .15s}
+.svc-tile span.e{font-size:1.4rem;line-height:1}
+.svc-tile:hover{border-color:var(--accent)}
+.svc-tile.on{border-color:var(--accent);background:var(--tag-bg);color:var(--accent)}
+.adv{margin-top:14px;border:1px solid var(--panel-border2);border-radius:12px;padding:0 12px 12px;background:var(--panel-bg)}
+.adv summary{cursor:pointer;padding:12px 0;font-weight:800;font-size:.8rem;display:flex;align-items:center;gap:10px;list-style:none}
+.adv summary::-webkit-details-marker{display:none}
+.adv summary small{color:var(--panel-sub);font-weight:600;font-size:.72rem;margin-inline-start:auto}
+.adv summary:after{content:'▾';color:var(--panel-sub)}
+.adv[open] summary:after{content:'▴'}
+.waiting-msg{text-align:start;background:var(--panel-bg);border:1px solid var(--panel-border2);color:var(--panel-text);padding:24px}
+.wm-title{font-size:1.15rem;font-weight:900}.wm-sub{font-size:.8rem;color:var(--panel-sub);margin:4px 0 10px}
+.wm-bar{height:8px;border-radius:9px;background:var(--panel-border2);overflow:hidden;margin-bottom:6px}.wm-bar i{display:block;height:100%;width:0;background:var(--success);transition:width .3s}
+.wm-ck{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--panel-border);font-size:.88rem;font-weight:700}.wm-ck:last-child{border:0}
+.wm-ck i{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel-border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.7rem;color:#fff}
+.wm-ck.done{color:var(--success)}.wm-ck.done i{background:var(--success);border-color:var(--success)}.wm-ck.done i:before{content:'✓'}
+.bag-dir{border:1px solid var(--panel-border2);border-radius:11px;padding:8px 12px 12px;margin-top:10px}
+.bag-dir-ob{background:rgba(0,153,204,0.06)}.bag-dir-ib{background:rgba(217,119,6,0.07)}
+.bag-dir-title{font-size:.8rem;font-weight:900;margin-bottom:6px}
+.bag-dir-ob .bag-dir-title{color:#1e3a8a}.bag-dir-ib .bag-dir-title{color:#92400e}
+.dark-mode .bag-dir-ob .bag-dir-title{color:#93c5fd}.dark-mode .bag-dir-ib .bag-dir-title{color:#fbbf24}
+.bag-dir-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:end}
+.kg-wrap{position:relative}.kg-wrap input{padding-inline-end:42px!important;width:100%}
+.kg-unit{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);font-size:.7rem;font-weight:800;color:var(--panel-sub);pointer-events:none}
+.bag-apply-all{margin-top:10px;width:100%;padding:8px 10px;border:1.5px dashed var(--accent);background:var(--tag-bg);color:var(--accent);border-radius:10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:.74rem;cursor:pointer}
+.bag-apply-all:hover{background:var(--accent);color:#fff}
+</style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
         var pdfjsLib=window['pdfjs-dist/build/pdf'];
@@ -619,7 +658,8 @@
                 </div>
             </div>
             <label class="required" data-ar="نوع الخدمة" data-en="Service Type">نوع الخدمة</label>
-            <select id="serviceType" onchange="onServiceChange()">
+            <div class="svc-tiles" id="svcTiles"><button type="button" class="svc-tile" data-v="Baggage"><span class="e">🧳</span><span data-ar="إضافة حقيبة" data-en="Add Baggage">إضافة حقيبة</span></button><button type="button" class="svc-tile" data-v="Seat"><span class="e">💺</span><span data-ar="اختيار مقاعد" data-en="Seat Selection">اختيار مقاعد</span></button><button type="button" class="svc-tile" data-v="Meal"><span class="e">🍽️</span><span data-ar="إضافة وجبة" data-en="Add Meal">إضافة وجبة</span></button><button type="button" class="svc-tile" data-v="CheckIn"><span class="e">🎫</span><span data-ar="إنهاء الإجراءات" data-en="Check-in">إنهاء الإجراءات</span></button></div>
+<select id="serviceType" onchange="onServiceChange()" style="display:none">
                 <option value="Baggage" data-ar="🧳 إضافة حقيبة" data-en="🧳 Add Baggage">🧳 إضافة حقيبة</option>
                 <option value="Seat"    data-ar="💺 اختيار مقاعد" data-en="💺 Seat Selection">💺 اختيار مقاعد</option>
                 <option value="Meal"    data-ar="🍽️ إضافة وجبة"  data-en="🍽️ Add Meal">🍽️ إضافة وجبة</option>
@@ -627,7 +667,8 @@
             </select>
             <label class="required" data-ar="عدد المسافرين" data-en="Passenger Count">عدد المسافرين</label>
             <input type="number" id="paxCount" value="1" min="1" max="10" oninput="onPaxCountChangeDebounced()" onwheel="event.preventDefault()">
-            <label data-ar="الدولة (POS)" data-en="Country (POS)">الدولة (POS)</label>
+            <details class="adv" id="advBox"><summary><span data-ar="إعدادات متقدمة" data-en="Advanced settings">إعدادات متقدمة</span><small id="advSum"></small></summary>
+                <label data-ar="الدولة (POS)" data-en="Country (POS)">الدولة (POS)</label>
             <select id="posCountry" onchange="onServiceChange();_updateVatVisibility();">
                 <option value="KSA_DOM" data-ar="🇸🇦 السعودية (داخلي)" data-en="🇸🇦 KSA (Domestic)">🇸🇦 السعودية (داخلي)</option>
                 <option value="KSA_INT" data-ar="🇸🇦 السعودية (دولي)" data-en="🇸🇦 KSA (International)">🇸🇦 السعودية (دولي)</option>
@@ -658,7 +699,7 @@
                     <option value="single" data-ar="حجز واحد (Single PNR)" data-en="Single PNR">حجز واحد (Single PNR)</option>
                     <option value="multi"  data-ar="حجزين منفصلين (Multi PNR)" data-en="Multi PNR">حجزين منفصلين (Multi PNR)</option>
                 </select>
-            </div>
+            </div></details>
         </div>
 
         <!-- SERVICE DETAILS -->
@@ -671,8 +712,6 @@
                 </div>
             </div>
             <div id="baggageFields">
-                <label class="required" data-ar="وزن الحقيبة (كجم)" data-en="Bag Weight (KG)">وزن الحقيبة (كجم)</label>
-                <input type="number" id="bagWeight" value="23" min="1" oninput="calculateDebounced()" onwheel="event.preventDefault()">
                 <label class="required" id="bagPriceLabel" data-ar="إجمالي سعر الطيران لجميع المسافرين" data-en="Total Airline Price (All Pax)">إجمالي سعر الطيران لجميع المسافرين</label>
                 <input type="number" id="airlinePrice" placeholder="0.00" oninput="calculateDebounced()" onwheel="event.preventDefault()">
                 <div id="bagInboundBlock" style="display:none;">
@@ -777,10 +816,7 @@
     <!-- RESULTS PANEL -->
     <div class="results-panel">
         <div class="card" style="margin-bottom:16px;">
-            <div id="waitingMsg" class="waiting-msg">
-                <span class="icon">⚠️</span>
-                <span data-ar="يرجى إدخال جميع البيانات المطلوبة للمتابعة..." data-en="Please fill in all required fields to continue...">يرجى إدخال جميع البيانات المطلوبة للمتابعة...</span>
-            </div>
+            <div id="waitingMsg" class="waiting-msg"><div class="wm-title" data-ar="جاهز لمعاينة العرض" data-en="Ready to preview the quote">جاهز لمعاينة العرض</div><div class="wm-sub" data-ar="المطلوب لإظهار عرض السعر" data-en="Needed to show the quote">المطلوب لإظهار عرض السعر</div><div class="wm-bar"><i id="wmBar"></i></div><div class="wm-ck" id="wmTicket"><i></i><span data-ar="رفع التذكرة أو إدخال موعد الإقلاع" data-en="Upload ticket or enter departure time">رفع التذكرة أو إدخال موعد الإقلاع</span></div><div class="wm-ck" id="wmPrice"><i></i><span data-ar="إدخال إجمالي سعر الطيران" data-en="Enter total airline price">إدخال إجمالي سعر الطيران</span></div><div class="wm-ck" id="wmNs"><i></i><span data-ar="مراجعة وقت النو شو" data-en="Review no-show cutoff">مراجعة وقت النو شو</span></div></div>
             <div id="calcResults" style="display:none;">
                 <div id="quoteSection">
                     <div class="section-title"><span data-ar="عرض السعر للعميل" data-en="Customer Quote">عرض السعر للعميل</span></div>
@@ -807,6 +843,7 @@
                         <div class="result-card-header" style="background:linear-gradient(135deg,#0d1117,#1e293b);">⚙️ INTERNAL RECORD</div>
                         <div class="result-card-body" style="background:#0d1117;border-radius:0 0 14px 14px;">
                             <div id="internalLog" class="msg-box internal-box" style="margin:0;"></div>
+<div id="internalLogCount" style="text-align:end;font-size:.72rem;color:#8b98ad;margin-top:6px;font-family:'IBM Plex Mono',monospace;"></div>
                             <button class="btn btn-dark" style="margin-top:10px;" onclick="copyText('internalLog')">📋 Copy Internal Log</button>
                         </div>
                     </div>
@@ -1016,6 +1053,45 @@ function onPaxCountChange(){
     }
 }
 
+// ── v3: per-passenger / per-direction baggage weights (display only) ──
+var _bagSt={zob:[],zib:[],zibT:[],bob:[],bib:[],bibT:[]};
+var _bagNoCapture=false;
+function _bagCapture(){
+    for(let i=1;i<=20;i++){
+        const zo=document.getElementById('pax_zone_'+i);
+        if(zo){
+            _bagSt.zob[i-1]=zo.value;
+            const zi=document.getElementById('pax_zone_ib_'+i);
+            if(zi){_bagSt.zib[i-1]=zi.value;_bagSt.zibT[i-1]=zi.dataset.touched==='1';}
+            const bo=document.getElementById('pax_bags_'+i);if(bo)_bagSt.bob[i-1]=bo.value;
+            const bi=document.getElementById('pax_bags_ib_'+i);
+            if(bi){_bagSt.bib[i-1]=bi.value;_bagSt.bibT[i-1]=!!bi.dataset.touched;}
+        }
+    }
+}
+function _bagResetState(){_bagSt={zob:[],zib:[],zibT:[],bob:[],bib:[],bibT:[]};_bagNoCapture=true;}
+function onBagWeightOB(i){
+    const o=document.getElementById('pax_zone_'+i),b=document.getElementById('pax_zone_ib_'+i);
+    if(o&&b&&b.dataset.touched!=='1')b.value=o.value;
+    calculateDebounced();
+}
+function onBagWeightIB(i){
+    const b=document.getElementById('pax_zone_ib_'+i);
+    if(b)b.dataset.touched=(b.value.trim()!==''?'1':'');
+    calculateDebounced();
+}
+function _bagApplyAll(){
+    const o1=document.getElementById('pax_zone_1'),i1=document.getElementById('pax_zone_ib_1');
+    if(!o1)return;
+    const pax=parseInt(document.getElementById('paxCount').value)||1;
+    for(let n=2;n<=pax;n++){
+        const o=document.getElementById('pax_zone_'+n),i=document.getElementById('pax_zone_ib_'+n);
+        if(o)o.value=o1.value;
+        if(i){i.value=i1?i1.value:o1.value;i.dataset.touched=(i1&&i1.dataset.touched==='1')?'1':'';}
+    }
+    calculate();
+    showToast(t('✅ تم التطبيق على كل المسافرين','✅ Applied to all passengers'));
+}
 function buildPaxRows(){
     const service=document.getElementById('serviceType').value;
     const pax=parseInt(document.getElementById('paxCount').value)||1;
@@ -1023,6 +1099,7 @@ function buildPaxRows(){
     // Capture current names before clearing
     const existingNames=[];
     for(let i=1;i<=20;i++){const el=document.getElementById('pax_name_'+i);if(el)existingNames.push(el.value);}
+    if(_bagNoCapture){_bagNoCapture=false;}else{_bagCapture();}
     container.innerHTML='';
     if(service==='CheckIn'){calculate();return;}
     const title=document.createElement('div');
@@ -1036,17 +1113,28 @@ function buildPaxRows(){
         const prevName=existingNames[i-1]||'';
         const prefill=frozenName||prevName;
         if(service==='Baggage'){
+            const _isRTb=document.getElementById('routeType').value==='RT';
+            const _zo=(_bagSt.zob[i-1]!==undefined)?_bagSt.zob[i-1]:'23';
+            const _zibT=!!_bagSt.zibT[i-1];
+            const _zi=(_zibT&&_bagSt.zib[i-1]!==undefined)?_bagSt.zib[i-1]:_zo;
+            const _bo=parseInt(_bagSt.bob[i-1])||1;
+            const _bibT=!!_bagSt.bibT[i-1];
+            const _bi=_bibT?(parseInt(_bagSt.bib[i-1])||_bo):_bo;
             row.innerHTML=`<div class="pax-row-header"><span class="pax-badge">${i}</span> ${t('المسافر رقم','Passenger #')} ${i}</div>
             <label>${t('اسم المسافر','Passenger Name')}</label>
             <input type="text" id="pax_name_${i}" placeholder="${t('الاسم الكامل','Full name')}" value="${escHtml(prefill)}" oninput="calculateDebounced()">
-            <label>${t('الوزن المضاف (كجم)','Added Weight (KG)')}</label>
-            <input type="text" id="pax_zone_${i}" placeholder="${t('مثال: 23','e.g. 23')}" oninput="calculateDebounced()">
-            <label>🧳 ${t('عدد الحقائب','Number of bags')}</label>
-            <select id="pax_bags_${i}" onchange="onBagCountChange(${i})">${_bagOptions(1)}</select>
-            <div class="bagIbWrap" style="display:${document.getElementById('routeType').value==='RT'?'block':'none'};">
-                <label>🛬 ${t('عدد الحقائب – عودة','Number of bags – Inbound')}</label>
-                <select id="pax_bags_ib_${i}" onchange="this.dataset.touched='1';calculateDebounced()">${_bagOptions(1)}</select>
-            </div>`;
+            <div class="bag-dir bag-dir-ob"><div class="bag-dir-title">🛫 ${t('ذهاب','Outbound')}</div>
+              <div class="bag-dir-grid">
+                <div><label>${t('الوزن المضاف','Added Weight')}</label><div class="kg-wrap"><input type="text" inputmode="decimal" id="pax_zone_${i}" value="${escHtml(_zo)}" placeholder="${t('مثال: 23','e.g. 23')}" oninput="onBagWeightOB(${i})"><span class="kg-unit">${t('كجم','KG')}</span></div></div>
+                <div><label>🧳 ${t('عدد الحقائب','Bags')}</label><select id="pax_bags_${i}" onchange="onBagCountChange(${i})">${_bagOptions(_bo)}</select></div>
+              </div></div>
+            <div class="bagIbWrap bag-dir bag-dir-ib" style="display:${_isRTb?'block':'none'};"><div class="bag-dir-title">🛬 ${t('عودة','Inbound')}</div>
+              <div class="bag-dir-grid">
+                <div><label>${t('الوزن المضاف','Added Weight')}</label><div class="kg-wrap"><input type="text" inputmode="decimal" id="pax_zone_ib_${i}" value="${escHtml(_zi)}" data-touched="${_zibT?'1':''}" placeholder="${t('مثال: 23','e.g. 23')}" oninput="onBagWeightIB(${i})"><span class="kg-unit">${t('كجم','KG')}</span></div></div>
+                <div><label>🧳 ${t('عدد الحقائب','Bags')}</label><select id="pax_bags_ib_${i}" data-touched="${_bibT?'1':''}" onchange="this.dataset.touched='1';calculateDebounced()">${_bagOptions(_bi)}</select></div>
+              </div></div>
+            ${(i===1&&pax>1)?`<button type="button" class="bag-apply-all">⧉ ${t('تطبيق أوزان المسافر الأول على الكل','Apply passenger 1 weights to all')}</button>`:''}`;
+            const _ab=row.querySelector('.bag-apply-all');if(_ab)_ab.addEventListener('click',_bagApplyAll);
         } else if(service==='Seat'){
             const isRTSeat=document.getElementById('routeType').value==='RT';
             if(isRTSeat){
@@ -1133,22 +1221,27 @@ function calculate(){
     else{totalAirline=airlineTotalOB;totalMosFee=mosFee;}
     const grandTotal=totalAirline+totalMosFee;
     const bagsOB=[],bagsIB=[];
-    const paxNames=[],seatNums=[],seatOBNums=[],seatIBNums=[],zones=[],mealNames=[],mealOBNames=[],mealIBNames=[];
+    const paxNames=[],seatNums=[],seatOBNums=[],seatIBNums=[],zones=[],zonesIB=[],mealNames=[],mealOBNames=[],mealIBNames=[];
     for(let i=1;i<=pax;i++){
         const nameEl=document.getElementById(`pax_name_${i}`);
         paxNames.push(nameEl?(nameEl.value.trim()||t(`مسافر ${i}`,`Pax ${i}`)):t(`مسافر ${i}`,`Pax ${i}`));
         if(service==='Seat'){if(isRT){seatOBNums.push((document.getElementById(`seat_ob_${i}`)||{}).value?.trim()||'?');seatIBNums.push((document.getElementById(`seat_ib_${i}`)||{}).value?.trim()||'?');}else seatNums.push((document.getElementById(`seat_num_${i}`)||{}).value?.trim()||'?');}
         if(service==='Baggage'){
             zones.push((document.getElementById(`pax_zone_${i}`)||{}).value?.trim()||'-');
+            zonesIB.push(isRT?((document.getElementById(`pax_zone_ib_${i}`)||{}).value?.trim()||'-'):zones[zones.length-1]);
             const _bo=parseInt((document.getElementById(`pax_bags_${i}`)||{}).value)||1;
             const _bi=isRT?(parseInt((document.getElementById(`pax_bags_ib_${i}`)||{}).value)||_bo):_bo;
             bagsOB.push(_bo);bagsIB.push(_bi);
         }
         if(service==='Meal'){if(isRT){mealOBNames.push((document.getElementById(`meal_ob_${i}`)||{}).value?.trim()||t('وجبة','Meal'));mealIBNames.push((document.getElementById(`meal_ib_${i}`)||{}).value?.trim()||t('وجبة','Meal'));}else mealNames.push((document.getElementById(`meal_name_${i}`)||{}).value?.trim()||t('وجبة','Meal'));}
     }
-    const weightOB=document.getElementById('bagWeight')?document.getElementById('bagWeight').value:'';
-    const weightAr=isRT?`ذهاب: ${weightOB} كجم | عودة: ${weightOB} كجم`:`${weightOB} كجم`;
-    const weightEn=isRT?`Outbound: ${weightOB} KG | Inbound: ${weightOB} KG`:`${weightOB} KG`;
+    // v3: per-passenger / per-direction baggage weights (wording only – never used in any calculation)
+    const _zSame=zones.length>0&&zones.every(z=>z===zones[0])&&(!isRT||zonesIB.every(z=>z===zonesIB[0]));
+    const weightAr=_zSame?(isRT?`ذهاب: ${zones[0]} كجم | عودة: ${zonesIB[0]} كجم`:`${zones[0]} كجم`):'';
+    const weightEn=_zSame?(isRT?`Outbound: ${zones[0]} KG | Inbound: ${zonesIB[0]} KG`:`${zones[0]} KG`):'';
+    const _wtAr=i=>isRT&&zones[i]!==zonesIB[i]?`ذهاب: ${zones[i]} كجم | عودة: ${zonesIB[i]} كجم`:`${zones[i]} كجم`;
+    const _wtEn=i=>isRT&&zones[i]!==zonesIB[i]?`Outbound: ${zones[i]} KG | Inbound: ${zonesIB[i]} KG`:`${zones[i]} KG`;
+    const _wtLog=i=>isRT&&zones[i]!==zonesIB[i]?`OB ${zones[i]} / IB ${zonesIB[i]} KG`:`${zones[i]} KG`;
 
     // v56.1: bag-count wording (display only – no effect on any calculation)
     const _wAr=n=>n===1?'حقيبة':n===2?'حقيبتان':'حقائب';
@@ -1172,10 +1265,10 @@ function calculate(){
     const mosFeeLineEn=(isMulti&&service!=='CheckIn')?`Almosafer fees (Multi PNR): ${totalMosFee.toFixed(2)} ${currency}`:(isMulti&&service==='CheckIn')?`Almosafer fees (Multi PNR): ${mosFee} ${currency} × ${pax} pax = ${totalMosFee.toFixed(2)} ${currency}`:`Almosafer fees: ${totalMosFee.toFixed(2)} ${currency}`;
     let qAr='',qEn='';
     if(service==='Baggage'){
-        const paxLinesAr=paxNames.map((n,i)=>`• ${n} – ${_bagTxtAr(i)} – الوزن المضاف: ${zones[i]} كجم`).join('\n');
-        const paxLinesEn=paxNames.map((n,i)=>`• ${n} – ${_bagTxtEn(i)} – Added weight: ${zones[i]} KG`).join('\n');
-        qAr=`برجاء العلم أن رسوم إضافة حقيبة بوزن ${weightAr} لعدد ${pax} مسافرين هي:${routeLineAr?'\n'+routeLineAr:''}\n\nالمسافرون:\n${paxLinesAr}\n\n${airlineBreakAr}\n${mosFeeLineAr}\nالمبلغ الإجمالي: ${grandTotal.toFixed(2)} ${currencyAr}\nمع العلم أن السعر والإمكانية غير ثابتين، كذلك يرجى العلم أن إضافة الأمتعة تكون متاحة من قبل خط الطيران قبل ${nsVal} ${nsUnitAr} من وقت الإقلاع.\nهل ترغب في إرسال رابط الدفع الآن لإتمام العملية؟ (يرجى العلم أن صلاحية الرابط 10 دقائق فقط).`;
-        qEn=`Please note that to add an extra bag with ${weightEn} for ${pax} pax, fees are as follows:${routeLineEn?'\n'+routeLineEn:''}\n\nPassengers:\n${paxLinesEn}\n\n${airlineBreakEn}\n${mosFeeLineEn}\nTotal amount: ${grandTotal.toFixed(2)} ${currency}\nPlease note the price and availability are not guaranteed. The airline allows adding baggage up to ${nsVal} ${nsUnitEn} before departure.\nWould you like me to send the payment link now to complete the process? (Please note the payment link is valid for 10 minutes only).`;
+        const paxLinesAr=paxNames.map((n,i)=>`• ${n} – ${_bagTxtAr(i)} – الوزن المضاف: ${_wtAr(i)}`).join('\n');
+        const paxLinesEn=paxNames.map((n,i)=>`• ${n} – ${_bagTxtEn(i)} – Added weight: ${_wtEn(i)}`).join('\n');
+        qAr=`برجاء العلم أن رسوم إضافة حقيبة${weightAr?' بوزن '+weightAr:''} لعدد ${pax} مسافرين هي:${routeLineAr?'\n'+routeLineAr:''}\n\nالمسافرون:\n${paxLinesAr}\n\n${airlineBreakAr}\n${mosFeeLineAr}\nالمبلغ الإجمالي: ${grandTotal.toFixed(2)} ${currencyAr}\nمع العلم أن السعر والإمكانية غير ثابتين، كذلك يرجى العلم أن إضافة الأمتعة تكون متاحة من قبل خط الطيران قبل ${nsVal} ${nsUnitAr} من وقت الإقلاع.\nهل ترغب في إرسال رابط الدفع الآن لإتمام العملية؟ (يرجى العلم أن صلاحية الرابط 10 دقائق فقط).`;
+        qEn=`Please note that to add an extra bag${weightEn?' with '+weightEn:''} for ${pax} pax, fees are as follows:${routeLineEn?'\n'+routeLineEn:''}\n\nPassengers:\n${paxLinesEn}\n\n${airlineBreakEn}\n${mosFeeLineEn}\nTotal amount: ${grandTotal.toFixed(2)} ${currency}\nPlease note the price and availability are not guaranteed. The airline allows adding baggage up to ${nsVal} ${nsUnitEn} before departure.\nWould you like me to send the payment link now to complete the process? (Please note the payment link is valid for 10 minutes only).`;
     } else if(service==='Seat'){
         let sAr,sEn;
         if(isRT){sAr=`ذهاب:\n${paxNames.map((n,i)=>`  • ${n} – مقعد ${seatOBNums[i]}`).join('\n')}\n🛬 عودة:\n${paxNames.map((n,i)=>`  • ${n} – مقعد ${seatIBNums[i]}`).join('\n')}`;sEn=`Outbound:\n${paxNames.map((n,i)=>`  • ${n} – Seat ${seatOBNums[i]}`).join('\n')}\n🛬 Inbound:\n${paxNames.map((n,i)=>`  • ${n} – Seat ${seatIBNums[i]}`).join('\n')}`;}
@@ -1195,7 +1288,7 @@ function calculate(){
     document.getElementById('quoteAr').innerText=qAr;
     document.getElementById('quoteEn').innerText=qEn;
     let paxDetail='';
-    if(service==='Baggage') paxDetail=paxNames.map((n,i)=>`  - ${n} | ${(isRT&&bagsOB[i]!==bagsIB[i])?('OB: '+bagsOB[i]+' / IB: '+bagsIB[i]):bagsOB[i]} bag(s) | ${zones[i]} KG`).join('\n');
+    if(service==='Baggage') paxDetail=paxNames.map((n,i)=>`  - ${n} | ${(isRT&&bagsOB[i]!==bagsIB[i])?('OB: '+bagsOB[i]+' / IB: '+bagsIB[i]):bagsOB[i]} bag(s) | ${_wtLog(i)}`).join('\n');
     if(service==='Seat'){if(isRT)paxDetail=paxNames.map((n,i)=>`  - ${n} | OB: ${seatOBNums[i]} | IB: ${seatIBNums[i]}`).join('\n');else paxDetail=seatNums.map((s,i)=>`  - Seat ${s}: ${paxNames[i]}`).join('\n');}
     if(service==='Meal'){if(isRT)paxDetail=paxNames.map((n,i)=>`  - ${n} | OB: ${mealOBNames[i]} | IB: ${mealIBNames[i]}`).join('\n');else paxDetail=paxNames.map((n,i)=>`  - ${n}: ${mealNames[i]}`).join('\n');}
     // v56.1: PNR(s) of the flight(s) being worked on
@@ -1207,13 +1300,13 @@ function calculate(){
         else if(uniq.length>1)pnrLine=withPnr.map(f=>`PNR ${(f.direction==='inbound'||f.id==='IB')?'IB':'OB'}: ${f.pnr} (${f.from}→${f.to})`).join('\n');
     }
     const svcLog=service==='Seat'?'select seat':service==='Meal'?'select meal':service==='CheckIn'?'check in':'add bag';
-    document.getElementById('internalLog').innerText=`cx asked to ${svcLog}\nPax: ${pax} | Route: ${route} | PNR: ${isMulti?'Multi':'Single'}${routeLineEn?'\n'+routeLineEn:''}${pnrLine?'\n'+pnrLine:''}\n`+(paxDetail?`Pax Details:\n${paxDetail}\n`:'')+'\n'+(isMulti?`airline OB total: ${totalAirlineOB.toFixed(2)} ${currency}\nairline IB total: ${totalAirlineIB.toFixed(2)} ${currency}\n`:`airline total: ${totalAirline.toFixed(2)} ${currency}\n`)+`mos fees: ${totalMosFee.toFixed(2)} ${currency}\ngrand total: ${grandTotal.toFixed(2)} ${currency}\n\npl sent`;
+    (function(){const L=buildInternalLog({svc:svcLog,pax:pax,route:route,multi:isMulti,routeLine:routeLineEn,pnrLine:pnrLine,paxDetail:paxDetail,airline:isMulti?null:totalAirline,airOB:totalAirlineOB,airIB:totalAirlineIB,mos:totalMosFee,total:grandTotal,cur:currency});document.getElementById('internalLog').innerText=L;const c=document.getElementById('internalLogCount');if(c){c.textContent=L.length+' / '+INTERNAL_LOG_MAX;}})();
     const svcNamesAr={Baggage:'إضافة حقيبة',Seat:'اختيار مقاعد',Meal:'اختيار وجبة',CheckIn:'إنهاء إجراءات السفر'};
     const svcNamesEn={Baggage:'Extra Baggage',Seat:'Seat Selection',Meal:'Meal Selection',CheckIn:'Check-in'};
     const routeAr=route==='OW'?'اتجاه واحد':'ذهاب وعودة';const routeEn=route==='OW'?'One Way':'Return';
     const pnrSuffix=isMulti?' – Multi PNR':'';
     let cfpAr='',cfpEn='';
-    if(service==='Baggage'){cfpAr=paxNames.map((n,i)=>`• ${n} – ${_bagTxtAr(i)} – الوزن المضاف: ${weightOB} كجم`).join('\n');cfpEn=paxNames.map((n,i)=>`• ${n} – ${_bagTxtEn(i)} – Weight: ${weightOB} KG`).join('\n');}
+    if(service==='Baggage'){cfpAr=paxNames.map((n,i)=>`• ${n} – ${_bagTxtAr(i)} – الوزن المضاف: ${_wtAr(i)}`).join('\n');cfpEn=paxNames.map((n,i)=>`• ${n} – ${_bagTxtEn(i)} – Weight: ${_wtEn(i)}`).join('\n');}
     else if(service==='Seat'){if(isRT){cfpAr=`ذهاب:\n${paxNames.map((n,i)=>`• ${n} – مقعد ${seatOBNums[i]}`).join('\n')}\n🛬 عودة:\n${paxNames.map((n,i)=>`• ${n} – مقعد ${seatIBNums[i]}`).join('\n')}`;cfpEn=`Outbound:\n${paxNames.map((n,i)=>`• ${n} – Seat ${seatOBNums[i]}`).join('\n')}\n🛬 Inbound:\n${paxNames.map((n,i)=>`• ${n} – Seat ${seatIBNums[i]}`).join('\n')}`;}else{cfpAr=seatNums.map((s,i)=>`• ${paxNames[i]} – مقعد ${s}`).join('\n');cfpEn=seatNums.map((s,i)=>`• ${paxNames[i]} – Seat ${s}`).join('\n');}}
     else if(service==='Meal'){if(isRT){cfpAr=`ذهاب:\n${paxNames.map((n,i)=>`• ${n} – ${mealOBNames[i]}`).join('\n')}\n🛬 عودة:\n${paxNames.map((n,i)=>`• ${n} – ${mealIBNames[i]}`).join('\n')}`;cfpEn=`Outbound:\n${paxNames.map((n,i)=>`• ${n} – ${mealOBNames[i]}`).join('\n')}\n🛬 Inbound:\n${paxNames.map((n,i)=>`• ${n} – ${mealIBNames[i]}`).join('\n')}`;}else{cfpAr=paxNames.map((n,i)=>`• ${n} – ${mealNames[i]}`).join('\n');cfpEn=paxNames.map((n,i)=>`• ${n} – ${mealNames[i]}`).join('\n');}}
     else if(service==='CheckIn'){cfpAr=paxNames.map(n=>`• ${n}`).join('\n');cfpEn=paxNames.map(n=>`• ${n}`).join('\n');}
@@ -1243,7 +1336,7 @@ function resetAll(){
     document.getElementById('paxCount').value='1';
     document.getElementById('pnrTypeContainer').style.display='none';
     document.getElementById('nsValue').value='';document.getElementById('nsUnit').value='ساعه';
-    document.getElementById('bagWeight').value='23';document.getElementById('airlinePrice').value='';
+    _bagResetState();document.getElementById('airlinePrice').value='';
     document.getElementById('nsAirlineCode').value='';document.getElementById('departureDateTime').value='';
     ['airlinePriceInbound','seatAirlinePrice','seatAirlinePriceInbound','mealAirlinePrice','mealAirlinePriceInbound'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
     clearTicket();onServiceChange();
@@ -2503,6 +2596,57 @@ function sbScrollTo(el,targetId){
     const preciseId=el.dataset.scrollTo||targetId;
     const target=document.getElementById(preciseId);
     if(scrollContainer&&target){scrollContainer.scrollTo({top:target.offsetTop-8,behavior:'smooth'});const firstInput=target.querySelector('input[type="text"],input[type="number"],select');if(firstInput)setTimeout(()=>firstInput.focus(),350);}
+}
+</script>
+<script>
+(function(){
+ var sel=document.getElementById('serviceType');
+ var tiles=document.querySelectorAll('#svcTiles .svc-tile');
+ function syncTiles(){tiles.forEach(function(b){b.classList.toggle('on',b.dataset.v===sel.value);});}
+ tiles.forEach(function(b){b.addEventListener('click',function(){sel.value=b.dataset.v;sel.dispatchEvent(new Event('change'));syncTiles();});});
+ sel.addEventListener('change',syncTiles);
+ function g(id){return document.getElementById(id);}
+ function txt(id){var e=g(id);return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text.replace(/^\S+\s/,''):'';}
+ function tick(){
+  syncTiles();
+  var has=g('tscTopbar').classList.contains('has-file')||!!(g('departureDateTime')&&g('departureDateTime').value);
+  var price=['airlinePrice','seatAirlinePrice','mealAirlinePrice'].some(function(id){var e=g(id);return e&&e.offsetParent!==null&&parseFloat(e.value)>0;});
+  var ns=!!g('nsValue')&&parseFloat(g('nsValue').value)>0;
+  var n=0;[['wmTicket',has],['wmPrice',price],['wmNs',ns]].forEach(function(p){var e=g(p[0]);if(e)e.classList.toggle('done',p[1]);if(p[1])n++;});
+  var b=g('wmBar');if(b)b.style.width=(n/3*100)+'%';
+  var s=g('advSum');if(s)s.textContent=txt('posCountry')+' · '+txt('routeType');
+ }
+ tick();setInterval(tick,500);
+})();
+</script>
+<script>
+var INTERNAL_LOG_MAX=287;
+function buildInternalLog(o){
+ var f2=function(n){return (Number(n)||0).toFixed(2);};
+ var head='cx asked to '+o.svc+'\nPax: '+o.pax+' | '+o.route+' | '+(o.multi?'Multi':'Single');
+ var money=o.multi?('airline OB: '+f2(o.airOB)+' | IB: '+f2(o.airIB)):('airline: '+f2(o.airline));
+ var tail=money+' | mos: '+f2(o.mos)+'\ntotal: '+f2(o.total)+' '+o.cur+'\npl sent';
+ var room=INTERNAL_LOG_MAX-head.length-tail.length-2;
+ var oneLine=function(t){return String(t||'').replace(/\s*\n\s*/g,'; ').trim();};
+ var pnr=oneLine(o.pnrLine),route=oneLine(o.routeLine);
+ var paxLines=String(o.paxDetail||'').split('\n').map(function(l){return l.replace(/^\s+/,'').replace(/ \| /g,'|').trim();}).filter(Boolean);
+ var usePnr=false,useRoute=false,paxShown=[];
+ if(pnr&&pnr.length+1<=room){usePnr=true;room-=pnr.length+1;}
+ if(route&&route.length+1<=room){useRoute=true;room-=route.length+1;}
+ for(var i=0;i<paxLines.length;i++){
+  var rest=paxLines.length-i-1, reserve=rest>0?('+'+rest+' more').length+1:0;
+  if(paxLines[i].length+1+reserve<=room){paxShown.push(paxLines[i]);room-=paxLines[i].length+1;}else break;
+ }
+ var hidden=paxLines.length-paxShown.length;
+ if(hidden>0){var m='+'+hidden+' more';if(m.length+1<=room)paxShown.push(m);}
+ var parts=[head];
+ if(useRoute)parts.push(route);
+ if(usePnr)parts.push(pnr);
+ paxShown.forEach(function(l){parts.push(l);});
+ parts.push(tail);
+ var out=parts.join('\n');
+ if(out.length>INTERNAL_LOG_MAX)out=out.slice(0,INTERNAL_LOG_MAX);
+ return out;
 }
 </script>
 </body>
